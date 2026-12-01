@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Admin Portal — SwiftBus Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}" />
+</head>
+<body>
+  <header class="site-header" id="admin-header"></header>
+
+  <!-- Restricted Admin Auth Gate -->
+  <main class="main-content hidden" id="admin-auth-gate">
+    <section class="section" style="padding-top:48px;">
+      <div class="container" style="max-width:460px;">
+        <div class="card" style="padding:30px;">
+          <span class="badge badge-danger" style="margin-bottom:10px;">🔒 Restricted Staff Portal</span>
+          <h1 style="font-size:1.5rem;margin-bottom:6px;">SwiftBus Admin Sign In</h1>
+          <p class="text-muted" style="font-size:0.88rem;margin-bottom:18px;">
+            Customers can only access booking services. Sign in with an authorized Staff / Admin account to manage fleet, bookings, and reports.
+          </p>
+
+          <form id="admin-login-form">
+            <div class="form-group">
+              <label class="form-label" for="adm-login-email">Staff Email</label>
+              <input type="email" class="form-control" id="adm-login-email" placeholder="admin@swiftbus.example" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="adm-login-pass">Password</label>
+              <input type="password" class="form-control" id="adm-login-pass" placeholder="Enter staff password" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Admin Console</button>
+          </form>
+
+          <div class="card" style="padding:12px;background:var(--bg-muted);margin-top:18px;font-size:0.8rem;">
+            <strong>Authorized Demo Staff Accounts:</strong><br>
+            • Super Admin: <code>admin@swiftbus.example</code> / <code>Admin@2026</code><br>
+            • Ops Manager: <code>ops@swiftbus.example</code> / <code>Ops@2026</code>
+          </div>
+
+          <div style="text-align:center;margin-top:16px;">
+            <a href="{% url 'home' %}" class="text-primary fw-bold" style="font-size:0.86rem;">← Return to Customer Booking Website</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Authenticated Admin Console -->
+  <div class="admin-shell hidden" id="admin-shell">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div style="padding:8px 14px 14px;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;font-weight:700;">Admin Console</div>
+      <button class="admin-nav-btn active" data-mod="dashboard">📊 Dashboard</button>
+      <button class="admin-nav-btn" data-mod="users">👥 Users</button>
+      <button class="admin-nav-btn" data-mod="operators">🏢 Operators</button>
+      <button class="admin-nav-btn" data-mod="buses">🚌 Buses & Primo</button>
+      <button class="admin-nav-btn" data-mod="routes">🗺️ Routes</button>
+      <button class="admin-nav-btn" data-mod="schedules">🕒 Schedules</button>
+      <button class="admin-nav-btn" data-mod="seats">💺 Seats</button>
+      <button class="admin-nav-btn" data-mod="bookings">🎫 Bookings</button>
+      <button class="admin-nav-btn" data-mod="hire">🚐 Bus Hire Quotes</button>
+      <button class="admin-nav-btn" data-mod="tickets">🎧 Support Tickets</button>
+      <button class="admin-nav-btn" data-mod="payments">💳 Payments & Refunds</button>
+      <button class="admin-nav-btn" data-mod="coupons">🏷️ Coupons & Offers</button>
+      <button class="admin-nav-btn" data-mod="reviews">⭐ Reviews</button>
+      <button class="admin-nav-btn" data-mod="reports">📈 Reports</button>
+      <button class="admin-nav-btn" data-mod="cms">📰 CMS & Banners</button>
+      <button class="admin-nav-btn" data-mod="activity">📜 Activity Log</button>
+      <button class="admin-nav-btn" data-mod="settings">⚙️ Settings</button>
+    </aside>
+
+    <main class="admin-main" id="admin-main"></main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="admin-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="admin-modal-title">Manage</h3>
+        <button type="button" class="modal-close" id="close-admin-modal">✕</button>
+      </div>
+      <div class="modal-body" id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/data.js' %}"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/admin.js' %}"></script>
+</body>
+</html>

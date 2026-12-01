@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Buses & Select Seats — SwiftBus{% endblock %}
+{% block meta_description %}Search and filter buses, pick upper or lower deck seats, book Round-Trip buses, view coach photos, and checkout securely on SwiftBus.{% endblock %}
+
+{% block content %}
+  <!-- Top Modifiable Search Bar -->
+  <section class="search-top-bar">
+    <div class="container">
+      <form id="modify-search-form" class="search-widget-grid" style="grid-template-columns:1fr auto 1fr 1fr 1fr auto;">
+        <div>
+          <label class="form-label" style="color:#cbd5e1;" for="search-from">From</label>
+          <select id="search-from" class="form-control"></select>
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button type="button" class="swap-btn" id="search-swap-btn" title="Swap cities">⇄</button>
+        </div>
+        <div>
+          <label class="form-label" style="color:#cbd5e1;" for="search-to">To</label>
+          <select id="search-to" class="form-control"></select>
+        </div>
+        <div>
+          <label class="form-label" style="color:#cbd5e1;" for="search-date">Onward Date</label>
+          <input type="date" id="search-date" class="form-control" />
+        </div>
+        <div>
+          <label class="form-label" style="color:#cbd5e1;" for="search-ret-date">Return Date (Optional)</label>
+          <input type="date" id="search-ret-date" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="height:42px;">Modify Search</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="container search-layout">
+    <!-- Sidebar Filters -->
+    <aside class="card filters-sidebar" id="filters-sidebar">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="font-size:1rem;font-weight:800;">Filters</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="clear-filters-btn">Clear All</button>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Smart Highlights</div>
+        <label class="filter-check"><input type="checkbox" id="flt-primo" /> ⭐ Primo Top-Rated</label>
+        <label class="filter-check"><input type="checkbox" id="flt-live" /> 📍 Live GPS Tracking</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Bus Type</div>
+        <label class="filter-check"><input type="checkbox" class="flt-ac" value="ac" /> AC Buses</label>
+        <label class="filter-check"><input type="checkbox" class="flt-ac" value="nonac" /> Non-AC Buses</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Seat / Berth Layout</div>
+        <label class="filter-check"><input type="checkbox" class="flt-layout" value="Sleeper" /> Sleeper</label>
+        <label class="filter-check"><input type="checkbox" class="flt-layout" value="Seater" /> Seater</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Max Price (<span id="max-price-label">₹2500</span>)</div>
+        <input type="range" id="flt-price" min="300" max="2500" step="50" value="2500" style="width:100%;" />
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Departure Time</div>
+        <label class="filter-check"><input type="checkbox" class="flt-dep" value="morning" /> Morning (06:00 - 12:00)</label>
+        <label class="filter-check"><input type="checkbox" class="flt-dep" value="afternoon" /> Afternoon (12:00 - 18:00)</label>
+        <label class="filter-check"><input type="checkbox" class="flt-dep" value="evening" /> Evening (18:00 - 21:00)</label>
+        <label class="filter-check"><input type="checkbox" class="flt-dep" value="night" /> Night (21:00 - 06:00)</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Arrival Time</div>
+        <label class="filter-check"><input type="checkbox" class="flt-arr" value="morning" /> Morning (06:00 - 12:00)</label>
+        <label class="filter-check"><input type="checkbox" class="flt-arr" value="afternoon" /> Afternoon (12:00 - 18:00)</label>
+        <label class="filter-check"><input type="checkbox" class="flt-arr" value="evening" /> Evening (18:00 - 21:00)</label>
+        <label class="filter-check"><input type="checkbox" class="flt-arr" value="night" /> Night (21:00 - 06:00)</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Bus Operators</div>
+        <div id="flt-operators-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Boarding Point</div>
+        <select id="flt-boarding" class="form-control"><option value="">All Boarding Points</option></select>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Dropping Point</div>
+        <select id="flt-dropping" class="form-control"><option value="">All Dropping Points</option></select>
+      </div>
+    </aside>
+
+    <!-- Results Area -->
+    <section>
+      <div id="roundtrip-status-banner" class="roundtrip-banner hidden"></div>
+
+      <div class="card sort-bar">
+        <div>
+          <strong id="results-route-title">Available Buses</strong>
+          <div class="text-muted" style="font-size:0.84rem;" id="results-count-label">Loading buses...</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="save-route-btn">♡ Save Route</button>
+          <button type="button" class="btn btn-outline btn-sm" id="price-alert-btn">🔔 Price Alert</button>
+        </div>
+        <div class="sort-pills" style="width:100%;">
+          <button type="button" class="sort-pill active" data-sort="recommended">Recommended</button>
+          <button type="button" class="sort-pill" data-sort="price_asc">Price: Low to High</button>
+          <button type="button" class="sort-pill" data-sort="price_desc">Price: High to Low</button>
+          <button type="button" class="sort-pill" data-sort="dep_asc">Departure Time</button>
+          <button type="button" class="sort-pill" data-sort="rating_desc">Top Rated</button>
+        </div>
+      </div>
+
+      <div id="bus-results-list"></div>
+    </section>
+  </div>
+{% endblock %}
+
+{% block modals %}
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop hidden" id="checkout-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="checkout-modal-title">Passenger Details & Checkout</h3>
+        <button type="button" class="modal-close" id="close-checkout-modal">✕</button>
+      </div>
+      <div class="modal-body" id="checkout-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Reviews / Photos / Policy / Maps Preview Modal -->
+  <div class="modal-backdrop hidden" id="info-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="info-modal-title">Details</h3>
+        <button type="button" class="modal-close" id="close-info-modal">✕</button>
+      </div>
+      <div class="modal-body" id="info-modal-body"></div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/search.js' %}"></script>
+{% endblock %}

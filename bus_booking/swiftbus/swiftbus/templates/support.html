@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Help Center, Support & Contact Us — SwiftBus{% endblock %}
+
+{% block content %}
+  <section class="hero-section" style="padding:40px 0;">
+    <div class="container">
+      <span class="badge badge-info" style="margin-bottom:10px;">🎧 24/7 Customer Care</span>
+      <h1 class="hero-title" style="font-size:2.1rem;">Help Center & Customer Support</h1>
+      <p class="hero-subtitle">Resolve booking, payment, or cancellation queries, raise a support ticket, or rate your recent bus trip.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="tabs-bar" id="support-tabs">
+        <button class="tab-btn active" data-tab="help">Help Center & FAQs</button>
+        <button class="tab-btn" data-tab="ticket">Raise Support Ticket</button>
+        <button class="tab-btn" data-tab="feedback">Customer Feedback & Reviews</button>
+        <button class="tab-btn" data-tab="contact" id="tab-contact-btn">Contact Us</button>
+        <button class="tab-btn" data-tab="privacy" id="tab-privacy-btn">Privacy Policy</button>
+        <button class="tab-btn" data-tab="terms" id="tab-terms-btn">Terms & Conditions</button>
+      </div>
+
+      <div id="support-panel"></div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/support.js' %}"></script>
+{% endblock %}

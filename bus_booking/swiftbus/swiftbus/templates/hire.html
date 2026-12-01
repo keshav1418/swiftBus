@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bus Hire & Group Charter — SwiftBus{% endblock %}
+{% block meta_description %}SwiftBus Charter & Bus Hire - Rent 20-seater mini buses, 32-seater executive coaches, or 45-seater luxury Volvos for weddings, corporate outings, and group tours.{% endblock %}
+
+{% block content %}
+  <section class="hero-section" style="padding:40px 0;">
+    <div class="container">
+      <span class="badge badge-warning" style="margin-bottom:10px;">🚐 SwiftBus Charter & Group Travel</span>
+      <h1 class="hero-title" style="font-size:2.1rem;">Hire a Bus for Group Trips, Weddings & Corporate Tours</h1>
+      <p class="hero-subtitle">Instant transparent charter calculator with driver allowance, fuel, and verified luxury coaches.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items:start;">
+        <form class="card" id="bus-hire-form" style="padding:26px;">
+          <h2 style="margin-bottom:16px;">Calculate Instant Quote & Request Charter</h2>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Pickup City</label><input type="text" class="form-control" id="hire-from" value="Bangalore" required /></div>
+            <div class="form-group"><label class="form-label">Destination City</label><input type="text" class="form-control" id="hire-to" value="Mysore" required /></div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group"><label class="form-label">Trip Start Date</label><input type="date" class="form-control" id="hire-date" required /></div>
+            <div class="form-group"><label class="form-label">Trip Days</label><input type="number" class="form-control" id="hire-days" min="1" max="30" value="2" required /></div>
+            <div class="form-group"><label class="form-label">Est. Total Km</label><input type="number" class="form-control" id="hire-km" min="50" value="350" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Coach / Bus Type</label>
+              <select class="form-control" id="hire-vehicle">
+                <option value="12-Seater Tempo Traveller AC|28">12-Seater Tempo Traveller AC (₹28/km)</option>
+                <option value="20-Seater Mini Bus AC|38">20-Seater Mini Bus AC (₹38/km)</option>
+                <option value="32-Seater Executive AC Coach|52" selected>32-Seater Executive AC Coach (₹52/km)</option>
+                <option value="45-Seater Luxury Volvo Multi-Axle|68">45-Seater Luxury Volvo Multi-Axle (₹68/km)</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Passengers Count</label><input type="number" class="form-control" id="hire-pax" min="5" max="55" value="28" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Contact Name</label><input type="text" class="form-control" id="hire-name" required /></div>
+            <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-control" id="hire-phone" required /></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Trip Purpose</label>
+            <select class="form-control" id="hire-purpose">
+              <option value="Corporate Offsite">Corporate Offsite</option>
+              <option value="Wedding / Family Event">Wedding / Family Event</option>
+              <option value="Outstation Group Tour">Outstation Group Tour</option>
+              <option value="College / School Excursion">College / School Excursion</option>
+            </select>
+          </div>
+          <div id="hire-quote-preview" class="card" style="padding:16px;background:var(--bg-muted);margin-bottom:16px;"></div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Submit Charter Request</button>
+        </form>
+
+        <div>
+          <div class="card" style="padding:24px;margin-bottom:20px;">
+            <h3 style="margin-bottom:12px;">Why Charter with SwiftBus?</h3>
+            <ul style="line-height:2;font-size:0.92rem;color:var(--text-secondary);">
+              <li>✓ Sanitized AC Pushback & Sleeper coaches with GPS tracking</li>
+              <li>✓ Experienced uniformed drivers & 24/7 roadside backup</li>
+              <li>✓ Transparent per-km + driver bata breakdown</li>
+              <li>✓ Manage & track your quotes in <a href="{% url 'account' %}" class="text-primary fw-bold">My Account</a></li>
+            </ul>
+          </div>
+          <div class="card" style="padding:24px;">
+            <h3 style="margin-bottom:12px;">Recent Charter Quotes</h3>
+            <div id="hire-recent-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/hire.js' %}"></script>
+{% endblock %}

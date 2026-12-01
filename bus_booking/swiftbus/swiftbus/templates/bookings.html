@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Bookings, E-Ticket, Live Tracking & Refunds — SwiftBus{% endblock %}
+
+{% block content %}
+  <section class="section" style="padding-top:32px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">My Bookings & Ticket Management</h1>
+          <p class="section-subtitle">View QR E-Tickets, track live bus location, send tickets via Email/SMS, or manage cancellations & refunds.</p>
+        </div>
+        <form id="pnr-lookup-form" style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="pnr-lookup-input" class="form-control" placeholder="Enter PNR (e.g. SB20269104)" style="width:230px;" />
+          <button type="submit" class="btn btn-secondary">Find Ticket</button>
+        </form>
+      </div>
+
+      <div class="tabs-bar" id="booking-tabs">
+        <button class="tab-btn active" data-tab="Upcoming">Upcoming Journeys</button>
+        <button class="tab-btn" data-tab="Completed">Completed Journeys</button>
+        <button class="tab-btn" data-tab="Cancelled">Cancelled & Refunds</button>
+        <button class="tab-btn" data-tab="All">All Bookings</button>
+      </div>
+
+      <div id="bookings-list"></div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block modals %}
+  <div class="modal-backdrop hidden" id="booking-modal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header no-print">
+        <h3 class="modal-title" id="booking-modal-title">E-Ticket</h3>
+        <button type="button" class="modal-close" id="close-booking-modal">✕</button>
+      </div>
+      <div class="modal-body" id="booking-modal-body"></div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/bookings.js' %}"></script>
+{% endblock %}

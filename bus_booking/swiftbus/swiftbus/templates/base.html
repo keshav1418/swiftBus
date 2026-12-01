@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{% block meta_description %}SwiftBus - Book intercity AC sleeper, Primo Volvo, Round-Trip buses, and Group Bus Charters online with live GPS tracking and QR e-tickets.{% endblock %}" />
+  <title>{% block title %}SwiftBus — Online Bus Ticket Booking{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block modals %}{% endblock %}
+
+  <footer id="app-footer"></footer>
+
+  <script src="{% static 'js/data.js' %}?v=20261201b"></script>
+  <script src="{% static 'js/app.js' %}?v=20261201b"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

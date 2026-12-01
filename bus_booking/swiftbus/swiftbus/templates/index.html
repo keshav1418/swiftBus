@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SwiftBus — Online Bus Ticket Booking & Bus Hire{% endblock %}
+
+{% block content %}
+  <!-- Hero + Promotional Banner + Search Widget -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <span class="badge badge-warning" style="margin-bottom:12px;">⚡ Primo Coaches • Round-Trip Saver • Instant QR E-Tickets</span>
+          <h1 class="hero-title">Book Intercity Bus Tickets in Seconds</h1>
+          <p class="hero-subtitle">Compare AC Sleepers, Luxury Volvos, and Express Seaters across verified operators with live GPS tracking, 10-min seat hold, and zero booking hassles.</p>
+        </div>
+        <div class="hero-banner-card" id="hero-banner-carousel"></div>
+      </div>
+
+      <form class="search-widget" id="home-search-form" autocomplete="off">
+        <div class="trip-type-bar">
+          <div class="trip-pills">
+            <button type="button" class="trip-pill active" data-triptype="oneway">One Way</button>
+            <button type="button" class="trip-pill" data-triptype="roundtrip">Round Trip (Save 10%)</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="text" id="home-quick-pnr" class="form-control" placeholder="Quick PNR Check (e.g. SB20269104)" style="padding:6px 10px;font-size:0.82rem;width:230px;" />
+            <button type="button" class="btn btn-outline btn-sm" id="home-pnr-btn">Check PNR</button>
+          </div>
+        </div>
+
+        <div class="search-widget-grid" id="home-search-grid">
+          <div class="city-input-wrap">
+            <label class="form-label" for="from-city">From</label>
+            <input type="text" id="from-city" class="form-control" placeholder="Departure city" required />
+            <div class="city-dropdown hidden" id="from-dropdown"></div>
+          </div>
+
+          <div style="display:flex;align-items:center;padding-bottom:2px;">
+            <button type="button" class="swap-btn" id="swap-cities-btn" title="Swap From & To">⇄</button>
+          </div>
+
+          <div class="city-input-wrap">
+            <label class="form-label" for="to-city">To</label>
+            <input type="text" id="to-city" class="form-control" placeholder="Destination city" required />
+            <div class="city-dropdown hidden" id="to-dropdown"></div>
+          </div>
+
+          <div>
+            <label class="form-label" for="journey-date">Onward Date</label>
+            <input type="date" id="journey-date" class="form-control" required />
+          </div>
+
+          <div id="return-date-wrap" class="hidden">
+            <label class="form-label" for="return-date">Return Date</label>
+            <input type="date" id="return-date" class="form-control" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">Search Buses</button>
+        </div>
+
+        <div class="recent-chips" id="recent-searches-bar"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Real-World Trust Stats Strip -->
+  <section class="stats-strip">
+    <div class="container stats-grid">
+      <div><div class="stat-num">12M+</div><div class="stat-label">Happy Travelers</div></div>
+      <div><div class="stat-num">3,500+</div><div class="stat-label">Verified Operators & Buses</div></div>
+      <div><div class="stat-num">98.4%</div><div class="stat-label">On-Time Primo Arrivals</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-label">Live GPS & Instant Refunds</div></div>
+    </div>
+  </section>
+
+  <!-- Special Offers & Discounts -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Special Offers & Discounts</h2>
+          <p class="section-subtitle">Click any promo code to copy and apply at checkout</p>
+        </div>
+        <a href="{% url 'offers' %}" class="btn btn-outline btn-sm">View All Offers →</a>
+      </div>
+      <div class="grid-4" id="home-offers-grid"></div>
+    </div>
+  </section>
+
+  <!-- Group Bus Hire / Charter Banner -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="card" style="padding:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;background:linear-gradient(120deg, var(--primo-bg), var(--bg-card));border-color:rgba(124,58,237,0.25);">
+        <div>
+          <span class="badge badge-primo">NEW • SWIFTBUS CHARTER</span>
+          <h2 style="margin:8px 0 4px;">Need a Full Bus for Weddings, Tours or Corporate Trips?</h2>
+          <p class="text-muted">Hire 20-Seater Mini Buses, 32-Seater Executive Coaches, or 45-Seater Luxury Volvos with transparent per-km quotes.</p>
+        </div>
+        <a href="{% url 'hire' %}" class="btn btn-primary btn-lg">Calculate Hire Quote →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Routes -->
+  <section class="section" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Popular Bus Routes</h2>
+          <p class="section-subtitle">Most booked intercity corridors with instant seat selection</p>
+        </div>
+        <a href="{% url 'search' %}" class="btn btn-outline btn-sm">Explore All Routes</a>
+      </div>
+      <div class="grid-3" id="popular-routes-grid"></div>
+    </div>
+  </section>
+
+  <!-- Popular Destinations -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Popular Destinations</h2>
+          <p class="section-subtitle">Top travel hubs connected by daily AC sleeper & seater coaches</p>
+        </div>
+      </div>
+      <div class="grid-4" id="popular-destinations-grid"></div>
+    </div>
+  </section>
+
+  <!-- Featured Bus Operators -->
+  <section class="section" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Bus Operators</h2>
+          <p class="section-subtitle">Trusted fleet partners rated highly by verified travelers</p>
+        </div>
+      </div>
+      <div class="grid-3" id="featured-operators-grid"></div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">What Travelers Say</h2>
+          <p class="section-subtitle">Verified reviews from recent SwiftBus journeys</p>
+        </div>
+      </div>
+      <div class="grid-3" id="testimonials-grid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" style="background:#fff;border-top:1px solid var(--border);">
+    <div class="container" style="max-width:900px;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Everything you need to know about tickets, round-trips, cancellations & bus hire</p>
+        </div>
+        <a href="{% url 'support' %}" class="btn btn-outline btn-sm">Help Center</a>
+      </div>
+      <div id="home-faq-list"></div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

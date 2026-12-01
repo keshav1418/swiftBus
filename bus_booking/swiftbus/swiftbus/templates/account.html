@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Account & Profile — SwiftBus{% endblock %}
+
+{% block content %}
+  <section class="section" style="padding-top:32px;">
+    <div class="container" id="account-root"></div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/account.js' %}?v=20261201b"></script>
+{% endblock %}

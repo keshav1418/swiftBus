@@ -1,0 +1,10 @@
+bus_booking/mybus/
+bus_booking/.env
+bus_booking/**/.env
+bus_booking/**/db.sqlite3
+bus_booking/**/staticfiles/
+bus_booking/**/backups/
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
