@@ -26,11 +26,27 @@ SECRET_KEY = os.getenv(
     'django-insecure-+69xb-%13tyob-7m4z#xxr=5pfvco3ys3+fpl=+bgn-i(p-q7x',
 )
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
+IS_VERCEL_DEPLOYMENT = os.getenv('VERCEL') == '1'
 
-ALLOWED_HOSTS = [host.strip() for host in os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if host.strip()]
-CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if origin.strip()]
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = os.getenv('DJANGO_DEBUG', 'False' if IS_VERCEL_DEPLOYMENT else 'True').lower() in ('1', 'true', 'yes')
+
+default_allowed_hosts = '127.0.0.1,localhost'
+default_csrf_trusted_origins = ''
+if IS_VERCEL_DEPLOYMENT:
+    default_allowed_hosts += ',swiftbus-one.vercel.app'
+    default_csrf_trusted_origins = 'https://swiftbus-one.vercel.app'
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('DJANGO_ALLOWED_HOSTS', default_allowed_hosts).split(',')
+    if host.strip()
+]
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv('DJANGO_CSRF_TRUSTED_ORIGINS', default_csrf_trusted_origins).split(',')
+    if origin.strip()
+]
 
 
 # Application definition
